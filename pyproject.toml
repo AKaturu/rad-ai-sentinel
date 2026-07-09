@@ -100,7 +100,8 @@ ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-ra --strict-markers"
+pythonpath = ["src"]
+addopts = "-ra --strict-markers --basetemp=.pytest-tmp"
 filterwarnings = [
     "ignore::DeprecationWarning",
     "ignore::FutureWarning",
