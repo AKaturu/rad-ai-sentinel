@@ -10,7 +10,9 @@
 
 The project is motivated by the ACR-SIIM Practice Parameter for Imaging AI, approved by the ACR Council on May 5, 2026, which emphasizes AI inventory/version tracking, local acceptance testing, ongoing performance monitoring, drift/safety evaluation, stop rules, and privacy controls.
 
-![rad-ai-sentinel demo walkthrough](screenshots/demo.gif)
+[![rad-ai-sentinel demo walkthrough](screenshots/demo.gif)](https://cdn.jsdelivr.net/gh/AKaturu/rad-ai-sentinel@main/screenshots/demo-pdf-export.webm)
+
+[Play the full dashboard and PDF-export walkthrough](https://cdn.jsdelivr.net/gh/AKaturu/rad-ai-sentinel@main/screenshots/demo-pdf-export.webm)
 
 ## Evidence Status
 
