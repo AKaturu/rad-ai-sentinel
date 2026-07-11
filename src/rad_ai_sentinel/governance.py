@@ -174,7 +174,9 @@ def load_model_inventory(path: str | Path) -> list[ModelInventoryItem]:
     source = Path(path)
     if source.suffix.lower() == ".json":
         payload = json.loads(source.read_text(encoding="utf-8"))
-        rows = cast(list[dict[str, Any]], payload["models"] if isinstance(payload, dict) else payload)
+        rows = cast(
+            list[dict[str, Any]], payload["models"] if isinstance(payload, dict) else payload
+        )
         return [model_inventory_item_from_dict(row) for row in rows]
     frame = pd.read_csv(source).fillna("")
     rows = cast(list[dict[str, Any]], frame.to_dict(orient="records"))
@@ -231,7 +233,9 @@ def load_alert_reviews(path: str | Path) -> tuple[AlertReview, ...]:
     source = Path(path)
     if source.suffix.lower() == ".json":
         payload = json.loads(source.read_text(encoding="utf-8"))
-        rows = cast(list[dict[str, Any]], payload["reviews"] if isinstance(payload, dict) else payload)
+        rows = cast(
+            list[dict[str, Any]], payload["reviews"] if isinstance(payload, dict) else payload
+        )
     else:
         rows = cast(list[dict[str, Any]], pd.read_csv(source).fillna("").to_dict(orient="records"))
     return tuple(alert_review_from_dict(row) for row in rows)

@@ -28,7 +28,8 @@ def test_subgroup_status_checks_metrics_beyond_sensitivity() -> None:
 
 
 def test_font_registration_falls_back_for_incomplete_family(
-    tmp_path: Path, monkeypatch,
+    tmp_path: Path,
+    monkeypatch,
 ) -> None:
     regular = tmp_path / "DejaVuSans.ttf"
     regular.write_bytes(b"font")

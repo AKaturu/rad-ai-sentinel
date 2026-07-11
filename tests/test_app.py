@@ -2,9 +2,7 @@ from pathlib import Path
 
 from streamlit.testing.v1 import AppTest
 
-APP_PATH = (
-    Path(__file__).parents[1] / "src" / "rad_ai_sentinel" / "app" / "main.py"
-)
+APP_PATH = Path(__file__).parents[1] / "src" / "rad_ai_sentinel" / "app" / "main.py"
 
 
 def test_dashboard_renders_synthetic_monitoring(monkeypatch) -> None:

@@ -104,9 +104,7 @@ class TestRollingAUROC:
 
     @pytest.mark.parametrize("window_days", [0, -1])
     def test_invalid_window_size_is_rejected(self, window_days: int) -> None:
-        df = pd.DataFrame(
-            {"study_date": ["2026-01-01"], "y_true": [1], "y_pred_proba": [0.9]}
-        )
+        df = pd.DataFrame({"study_date": ["2026-01-01"], "y_true": [1], "y_pred_proba": [0.9]})
         with pytest.raises(ValueError, match="window_days"):
             rolling_auroc(df, window_days=window_days, min_samples=1)
 
