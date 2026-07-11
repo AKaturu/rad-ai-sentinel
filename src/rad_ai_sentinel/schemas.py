@@ -114,7 +114,9 @@ def _build_multiclass_schema() -> pa.DataFrameSchema:
             COL_MODEL_VERSION: pa.Column(
                 str, checks=_nonempty, nullable=False, required=True, coerce=True
             ),
-            COL_Y_TRUE: pa.Column(str, checks=_nonempty, nullable=False, required=True, coerce=True),
+            COL_Y_TRUE: pa.Column(
+                str, checks=_nonempty, nullable=False, required=True, coerce=True
+            ),
             COL_Y_PRED_LABEL: pa.Column(
                 str, checks=_nonempty, nullable=False, required=True, coerce=True
             ),

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import io
+import os
 import tempfile
 
 import pandas as pd
@@ -40,9 +41,24 @@ def _synthetic(n: int, seed: int) -> pd.DataFrame:
 
 
 @st.cache_data(show_spinner=False)
-def _analyze(csv_bytes: bytes | None, n: int, seed: int, thresholds: AlertThresholds):
+def _analyze(
+    csv_bytes: bytes | None,
+    n: int,
+    seed: int,
+    thresholds: AlertThresholds,
+    n_resamples: int,
+):
     df = _synthetic(n, seed) if csv_bytes is None else pd.read_csv(io.BytesIO(csv_bytes))
-    return run_monitoring_analysis(df, thresholds=thresholds, n_resamples=80)
+    return run_monitoring_analysis(df, thresholds=thresholds, n_resamples=n_resamples)
+
+
+def _app_resample_count() -> int:
+    raw = os.environ.get("RAD_AI_SENTINEL_APP_RESAMPLES", "80")
+    try:
+        value = int(raw)
+    except ValueError:
+        return 80
+    return min(max(value, 1), 1000)
 
 
 def _thresholds_from_sidebar() -> AlertThresholds:
@@ -78,7 +94,13 @@ if mode == "Upload CSV":
         st.sidebar.info("Using synthetic data until a CSV is uploaded.")
 thresholds = _thresholds_from_sidebar()
 
-analysis = _analyze(uploaded_bytes, n, int(seed), thresholds)
+analysis = _analyze(
+    uploaded_bytes,
+    n,
+    int(seed),
+    thresholds,
+    _app_resample_count(),
+)
 summary = summary_metrics_frame(analysis)
 alerts = alerts_frame(analysis)
 
@@ -154,7 +176,8 @@ with report:
         ("Download Versions CSV", "versions_csv"),
     ]
     for start in range(0, len(buttons), 3):
-        for col, (label, key) in zip(st.columns(3), buttons[start : start + 3], strict=True):
+        row = buttons[start : start + 3]
+        for col, (label, key) in zip(st.columns(len(row)), row, strict=True):
             payload = exports[key]
             col.download_button(
                 label,

@@ -91,6 +91,23 @@ class TestCUSUM:
 
 
 class TestRollingAUROC:
+    def test_one_day_window_uses_nonzero_stride(self) -> None:
+        df = pd.DataFrame(
+            {
+                "study_date": ["2026-01-01", "2026-01-02"],
+                "y_true": [0, 1],
+                "y_pred_proba": [0.1, 0.9],
+            }
+        )
+        result = rolling_auroc(df, window_days=1, min_samples=1)
+        assert len(result.dates) == 2
+
+    @pytest.mark.parametrize("window_days", [0, -1])
+    def test_invalid_window_size_is_rejected(self, window_days: int) -> None:
+        df = pd.DataFrame({"study_date": ["2026-01-01"], "y_true": [1], "y_pred_proba": [0.9]})
+        with pytest.raises(ValueError, match="window_days"):
+            rolling_auroc(df, window_days=window_days, min_samples=1)
+
     def test_returns_windows(self, drift_df: pd.DataFrame) -> None:
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")

@@ -70,9 +70,9 @@ def stratify(
         return []
 
     results: list[StratifiedResult] = []
-    for level, grp in df.groupby(stratifier, dropna=True):
-        grp = grp[[y_true_col, y_pred_col]].dropna()
-        n = len(grp)
+    for level, group in df.groupby(stratifier, dropna=True):
+        filtered_group = group[[y_true_col, y_pred_col]].dropna()
+        n = len(filtered_group)
         if n < min_n:
             # Still record the level so the user can see it has insufficient data.
 
@@ -97,7 +97,9 @@ def stratify(
             )
             continue
 
-        m = compute_binary_metrics(grp[y_true_col], grp[y_pred_col], confidence=confidence)
+        m = compute_binary_metrics(
+            filtered_group[y_true_col], filtered_group[y_pred_col], confidence=confidence
+        )
         results.append(
             StratifiedResult(
                 stratifier=stratifier,

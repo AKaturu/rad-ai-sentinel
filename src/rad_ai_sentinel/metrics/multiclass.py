@@ -90,7 +90,9 @@ def compute_multiclass_metrics(
     true = _as_label_array(y_true)
     pred = _as_label_array(y_pred)
     if true.shape != pred.shape:
-        raise ValueError(f"y_true and y_pred must have the same shape; got {true.shape} and {pred.shape}")
+        raise ValueError(
+            f"y_true and y_pred must have the same shape; got {true.shape} and {pred.shape}"
+        )
     if len(true) == 0:
         raise ValueError("Multi-class metrics require at least one row")
 
@@ -170,9 +172,7 @@ def multiclass_summary_frame(metrics: MulticlassMetrics) -> pd.DataFrame:
         ("Weighted F1", metrics.weighted_f1),
         ("Cohen kappa", metrics.cohen_kappa),
     ]
-    return pd.DataFrame(
-        [{"metric": name, "estimate": _round(value)} for name, value in rows]
-    )
+    return pd.DataFrame([{"metric": name, "estimate": _round(value)} for name, value in rows])
 
 
 def multiclass_per_class_frame(metrics: MulticlassMetrics) -> pd.DataFrame:
@@ -203,7 +203,12 @@ def multiclass_confusion_frame(metrics: MulticlassMetrics) -> pd.DataFrame:
     rows = []
     for actual, values in zip(metrics.labels, metrics.confusion_matrix, strict=True):
         row: dict[str, object] = {"actual_label": actual}
-        row.update({f"predicted_{label}": value for label, value in zip(metrics.labels, values, strict=True)})
+        row.update(
+            {
+                f"predicted_{label}": value
+                for label, value in zip(metrics.labels, values, strict=True)
+            }
+        )
         rows.append(row)
     return pd.DataFrame(rows)
 

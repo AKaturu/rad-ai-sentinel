@@ -4,11 +4,13 @@ from __future__ import annotations
 
 import json
 import shutil
+import tomllib
 from pathlib import Path
 
 import pandas as pd
 from typer.testing import CliRunner
 
+from rad_ai_sentinel import __version__
 from rad_ai_sentinel.analysis import run_monitoring_analysis, write_analysis_outputs
 from rad_ai_sentinel.cli import app
 from rad_ai_sentinel.data import (
@@ -18,6 +20,7 @@ from rad_ai_sentinel.data import (
 )
 from rad_ai_sentinel.exports import build_monitoring_export_payloads
 from rad_ai_sentinel.report import generate_monitoring_report, render_report_html
+from rad_ai_sentinel.report.generate import _to_html
 from rad_ai_sentinel.schemas import validate_dataframe
 
 
@@ -26,6 +29,20 @@ def _case_dir(name: str) -> Path:
     shutil.rmtree(root, ignore_errors=True)
     root.mkdir(parents=True, exist_ok=True)
     return root
+
+
+def test_package_version_matches_project_metadata() -> None:
+    project = Path(__file__).parents[1] / "pyproject.toml"
+    metadata = tomllib.loads(project.read_text(encoding="utf-8"))
+
+    assert __version__ == metadata["project"]["version"]
+
+
+def test_docker_context_excludes_local_and_research_artifacts() -> None:
+    dockerignore = Path(__file__).parents[1] / ".dockerignore"
+    entries = set(dockerignore.read_text(encoding="utf-8").splitlines())
+
+    assert {".git", ".venv", "tests", "outputs", "external_data"} <= entries
 
 
 def test_synthetic_monitoring_data_validates() -> None:
@@ -57,6 +74,15 @@ def test_html_report_renders() -> None:
     artifacts = generate_monitoring_report(analysis, output_dir, include_pdf=False)
     assert artifacts.html.exists()
     assert artifacts.pdf is None
+
+
+def test_html_tables_escape_dataframe_values() -> None:
+    attack = '<script>alert("x")</script>'
+
+    html = str(_to_html(pd.DataFrame({"site": [attack]})))
+
+    assert attack not in html
+    assert "&lt;script&gt;" in html
 
 
 def test_monitoring_export_payloads_share_one_analysis() -> None:

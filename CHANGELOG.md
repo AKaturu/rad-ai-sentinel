@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Pinned every GitHub Action dependency to an immutable commit SHA.
+- Clarified subgroup filtering so grouped data is not overwritten during metric calculation.
 ### Added
 - Governance artifacts: monitoring-plan templates, model inventory import/export, alert-review metadata, and audit-log events.
 - Production/public schema profiles and de-identified connector templates for PACS/RIS/AI orchestration exports.
@@ -10,6 +12,9 @@
 - Tagged desktop artifact publication to GitHub Releases, dashboard guardrail checks, and an initial versioned docs scaffold.
 - Label-based multi-class monitoring with `compute-multiclass`, per-class one-vs-rest metrics, confusion matrices, and CSV/JSON outputs.
 - Mypy type-checking cleanup, a CI type-check gate, and a NumPy upper bound that keeps Python 3.11 type analysis stable.
+- Streamlit AppTest coverage and a fix for the report tab's incomplete download-button row.
+- Explicit HTML table escaping, UTF-8 template loading, and a constrained Docker build context.
+- PEP 561 typing metadata, Python 3.13 CI coverage, and modern SPDX package metadata.
 
 ## 0.1.0 - 2026-06-28
 

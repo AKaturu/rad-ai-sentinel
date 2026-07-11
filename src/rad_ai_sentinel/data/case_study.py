@@ -7,7 +7,9 @@ from pathlib import Path
 import pandas as pd
 
 
-def write_rsna_case_study_template(output_dir: str | Path, *, force: bool = False) -> dict[str, Path]:
+def write_rsna_case_study_template(
+    output_dir: str | Path, *, force: bool = False
+) -> dict[str, Path]:
     """Write a safe RSNA external-prediction case-study scaffold.
 
     The scaffold is documentation plus CSV templates. It intentionally does not
