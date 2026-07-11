@@ -507,8 +507,16 @@ def _metric_row(name: str, value: float, ci: Any | None) -> dict[str, Any]:
 
 
 def _subgroup_status(metrics: BinaryMetrics) -> str:
-    value = metrics.sensitivity.estimate
-    if isinstance(value, float) and math.isnan(value):
+    values = (
+        metrics.sensitivity.estimate,
+        metrics.specificity.estimate,
+        metrics.ppv.estimate,
+        metrics.npv.estimate,
+        metrics.accuracy.estimate,
+        metrics.f1,
+        metrics.prevalence,
+    )
+    if any(not math.isfinite(float(value)) for value in values):
         return "insufficient_data"
     return "ok"
 

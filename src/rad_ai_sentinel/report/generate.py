@@ -170,11 +170,16 @@ def _register_fonts(pdf: Any) -> str:
     dejavu = _find_dejavu_sans()
     if dejavu:
         d = dejavu.parent
-        pdf.add_font("DejaVu", "", str(d / "DejaVuSans.ttf"), uni=True)
-        pdf.add_font("DejaVu", "B", str(d / "DejaVuSans-Bold.ttf"), uni=True)
-        pdf.add_font("DejaVu", "I", str(d / "DejaVuSans-Oblique.ttf"), uni=True)
-        pdf.add_font("DejaVu", "BI", str(d / "DejaVuSans-BoldOblique.ttf"), uni=True)
-        return "DejaVu"
+        variants = {
+            "": d / "DejaVuSans.ttf",
+            "B": d / "DejaVuSans-Bold.ttf",
+            "I": d / "DejaVuSans-Oblique.ttf",
+            "BI": d / "DejaVuSans-BoldOblique.ttf",
+        }
+        if all(path.is_file() for path in variants.values()):
+            for style, path in variants.items():
+                pdf.add_font("DejaVu", style, str(path), uni=True)
+            return "DejaVu"
     return "Helvetica"  # built-in latin-1 fallback
 
 

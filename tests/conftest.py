@@ -50,7 +50,7 @@ def make_record(
         COL_MODEL_VERSION: model_version,
         COL_Y_TRUE: y_true,
         COL_Y_PRED_PROBA: y_pred_proba,
-        COL_Y_PRED_BINARY: int(round(y_pred_proba)),  # noqa: RUF046 - thresholded 0/1
+        COL_Y_PRED_BINARY: int(y_pred_proba >= 0.5),
         COL_SITE: site,
         COL_SCANNER_MANUFACTURER: scanner,
         COL_MODALITY: modality,

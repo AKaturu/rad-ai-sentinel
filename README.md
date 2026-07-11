@@ -48,6 +48,9 @@ This software is a research prototype and is not intended for independent clinic
 ```bash
 pip install -e ".[dev]"
 
+# Optional: use WeasyPrint when its native system libraries are available.
+pip install -e ".[pdf]"
+
 # Generate synthetic monitoring data, metrics, and an HTML report:
 rad-ai-sentinel demo
 

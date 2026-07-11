@@ -201,17 +201,30 @@ def rolling_auroc(
     """
     from sklearn.metrics import roc_auc_score
 
+    if window_days < 1:
+        raise ValueError("window_days must be at least 1")
+    if min_samples < 1:
+        raise ValueError("min_samples must be at least 1")
+
     # Coerce study_date to datetime defensively (in case caller skipped validation).
     dates_col = pd.to_datetime(df[COL_STUDY_DATE])
-    min_date = dates_col.min()
-    max_date = dates_col.max()
-    n_windows = max(1, int((max_date - min_date).days // (window_days // 2)) + 1)
+    valid_dates = dates_col.dropna()
+    if valid_dates.empty:
+        return RollingAUCResult(
+            dates=np.array([], dtype="datetime64[ns]"),
+            auroc=np.array([], dtype=float),
+            window_size_days=window_days,
+        )
+    min_date = valid_dates.min()
+    max_date = valid_dates.max()
+    step_days = max(1, window_days // 2)
+    n_windows = max(1, int((max_date - min_date).days // step_days) + 1)
 
     auroc_values = []
     date_values = []
 
     for i in range(n_windows):
-        window_start = min_date + pd.Timedelta(days=i * window_days // 2)
+        window_start = min_date + pd.Timedelta(days=i * step_days)
         window_end = window_start + pd.Timedelta(days=window_days)
         window_df = df[(dates_col >= window_start) & (dates_col < window_end)]
 
