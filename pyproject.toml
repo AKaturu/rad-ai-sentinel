@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68", "wheel"]
+requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,7 +7,8 @@ name = "rad-ai-sentinel"
 version = "0.1.0"
 description = "Open-source framework for site-, scanner-, subgroup- and time-stratified surveillance of radiology AI performance."
 readme = "README.md"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.11"
 authors = [{ name = "Abinav Katuru" }]
 keywords = [
@@ -20,10 +21,10 @@ keywords = [
     "calibration",
 ]
 classifiers = [
-    "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
     "Intended Audience :: Healthcare Industry",
     "Intended Audience :: Science/Research",
     "Topic :: Scientific/Engineering :: Medical Science Apps.",
@@ -69,6 +70,7 @@ Issues = "https://github.com/AKaturu/rad-ai-sentinel/issues"
 where = ["src"]
 
 [tool.setuptools.package-data]
+rad_ai_sentinel = ["py.typed"]
 "rad_ai_sentinel.report" = ["templates/*.html", "templates/*.css"]
 
 [tool.ruff]
@@ -89,13 +91,12 @@ quote-style = "double"
 [tool.mypy]
 python_version = "3.11"
 strict = false
-ignore_missing_imports = true
 warn_unused_ignores = true
 warn_redundant_casts = true
 no_implicit_optional = true
 
 [[tool.mypy.overrides]]
-module = ["pandera.*", "sklearn.*", "plotly.*", "weasyprint.*", "streamlit.*"]
+module = ["pandera.*", "scipy.*", "sklearn.*", "plotly.*", "weasyprint.*", "streamlit.*"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]

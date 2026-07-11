@@ -18,6 +18,7 @@ from typing import Any
 import matplotlib
 import pandas as pd
 from jinja2 import Environment, select_autoescape
+from markupsafe import Markup, escape
 
 from ..analysis import (
     MonitoringAnalysis,
@@ -488,8 +489,16 @@ def _pdf_embed_plot(pdf: Any, analysis: MonitoringAnalysis, plot_type: str) -> N
 
 def render_report_html(analysis: MonitoringAnalysis) -> str:
     """Render the report into an HTML string."""
-    template_text = files("rad_ai_sentinel.report").joinpath("templates", "report.html").read_text()
-    css = files("rad_ai_sentinel.report").joinpath("templates", "styles.css").read_text()
+    template_text = (
+        files("rad_ai_sentinel.report")
+        .joinpath("templates", "report.html")
+        .read_text(encoding="utf-8")
+    )
+    css = (
+        files("rad_ai_sentinel.report")
+        .joinpath("templates", "styles.css")
+        .read_text(encoding="utf-8")
+    )
     env = Environment(autoescape=select_autoescape(["html", "xml"]))
     template = env.from_string(template_text)
     return template.render(
@@ -523,10 +532,18 @@ def render_report_html(analysis: MonitoringAnalysis) -> str:
     )
 
 
-def _to_html(df: pd.DataFrame, *, empty: str = "No rows.") -> str:
+def _to_html(df: pd.DataFrame, *, empty: str = "No rows.") -> Markup:
     if df.empty:
-        return f'<p class="empty">{empty}</p>'
-    return df.to_html(index=False, classes="data-table", border=0, na_rep="")
+        return Markup('<p class="empty">') + escape(empty) + Markup("</p>")
+    return Markup(
+        df.to_html(
+            index=False,
+            classes="data-table",
+            border=0,
+            na_rep="",
+            escape=True,
+        )
+    )
 
 
 def _figure_to_data_uri() -> str:
