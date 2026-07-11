@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Clarified subgroup filtering so grouped data is not overwritten during metric calculation.
 ### Added
 - Governance artifacts: monitoring-plan templates, model inventory import/export, alert-review metadata, and audit-log events.
 - Production/public schema profiles and de-identified connector templates for PACS/RIS/AI orchestration exports.
