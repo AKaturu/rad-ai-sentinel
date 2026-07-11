@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Pinned every GitHub Action dependency to an immutable commit SHA.
 - Clarified subgroup filtering so grouped data is not overwritten during metric calculation.
 ### Added
 - Governance artifacts: monitoring-plan templates, model inventory import/export, alert-review metadata, and audit-log events.
